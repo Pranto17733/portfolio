@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRANTO | Cyber Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- PREMIUM CSS VARIABLE & RESET --- */
+        :root {
+            --bg-color: #050811;
+            --accent-color: #00ff66; /* Hacker Green */
+            --accent-glow: rgba(0, 255, 102, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #8b9bb4;
+            --card-bg: rgba(9, 14, 28, 0.85);
+            --border-color: rgba(0, 255, 102, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- LIVE BINARY CANVAS BACKGROUND --- */
+        #binary-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.18; 
+            pointer-events: none;
+        }
+
+        /* --- CUSTOM SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 12px 8%;
+            background: rgba(5, 8, 17, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 102, 0.1);
+        }
+
+        /* BANNER IMAGE LOGO CONTAINER */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            max-width: 180px; 
+            height: auto;
+        }
+
+        .header-logo-img {
+            width: 100%;
+            height: 50px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px var(--accent-glow)); 
+            transition: transform 0.3s ease;
+        }
+
+        .header-logo-img:hover {
+            transform: scale(1.03);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-color);
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            gap: 80px;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            flex: 1.3;
+        }
+
+        .hero-content h3 {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-color);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h2 {
+            font-size: 30px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        /* Typing Effect Style */
+        .typing-text {
+            color: var(--accent-color);
+            font-weight: 600;
+            border-right: 3px solid var(--accent-color);
+            animation: blink 0.75s step-end infinite;
+            font-family: 'Fira Code', monospace;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            max-width: 600px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border: 2px solid var(--accent-color);
+            border-radius: 4px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Fira Code', monospace;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 10px transparent;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        .btn-filled {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .btn-filled:hover {
+            background: transparent;
+            color: var(--accent-color);
+        }
+
+        /* --- PREMIUM CIRCULAR IMAGE (SOLVED: NO IMAGE COLOR DISTORTION) --- */
+        .hero-img-container {
+            flex: 0.7;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .img-box {
+            position: relative;
+            width: 260px;  
+            height: 260px; 
+            border-radius: 50%; 
+            padding: 6px; /* বর্ডারের পুরুত্ব */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 35px rgba(0, 255, 102, 0.2);
+            overflow: hidden;
+        }
+
+        /* ঘূর্ণায়মান বর্ডার ইফেক্ট যা ছবির কালার নষ্ট করবে না */
+        .img-box::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(var(--accent-color), transparent, var(--accent-color), transparent);
+            animation: rotateGlow 6s linear infinite;
+            z-index: 1;
+        }
+
+        .img-box-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--bg-color);
+            position: relative;
+            z-index: 2; /* বর্ডারের উপরে ছবিকে রাখার জন্য */
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(10%) contrast(105%);
+            transition: 0.5s ease;
+        }
+
+        .img-box:hover img {
+            filter: grayscale(0%) contrast(100%);
+            transform: scale(1.08);
+        }
+
+        /* বর্ডারের ঘূর্ণন অ্যানিমেশন */
+        @keyframes rotateGlow {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- PREMIUM SKILLS SECTION --- */
+        .skills-section {
+            padding: 100px 8%;
+            background: rgba(5, 8, 17, 0.9);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 12px auto 0;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 45px 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 35px rgba(0, 255, 102, 0.15);
+        }
+
+        .skill-icon {
+            font-size: 50px;
+            color: var(--accent-color);
+            margin-bottom: 22px;
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .skill-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            margin-top: 18px;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: var(--accent-color);
+            background: rgba(0, 255, 102, 0.08);
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(0, 255, 102, 0.1);
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            background: rgba(5, 8, 17, 0.95);
+        }
+
+        footer span {
+            color: var(--accent-color);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-color); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 140px;
+                gap: 40px;
+            }
+            .hero-content p {
+                margin: 0 auto 35px;
+            }
+            .btn-container {
+                justify-content: center;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 46px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="binary-canvas"></canvas>
+
+    <header>
+        <div class="logo-container">
+            <a href="#">
+                <img src="/bannerlogo.png" alt="PRANTO LOGO" class="header-logo-img">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home_</a></li>
+            <li><a href="#skills">Expert_Skills</a></li>
+        </ul>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h3>&gt; Main_System_Initiated...</h3>
+            <h1>PRANTO</h1>
+            <h2>Expert <span class="typing-text"></span></h2>
+            <p>A passionate full-stack developer specializing in building high-performance Android apps, secure cross-platform Flutter systems, premium PHP backends, and robust MySQL architectures. Let's compile something amazing.</p>
+            <div class="btn-container">
+                <a href="https://wa.me/8801611834367" target="_blank" class="btn btn-filled">Hire_Me()</a>
+                <a href="#skills" class="btn">Get_Skills()</a>
+            </div>
+        </div>
+        <div class="hero-img-container">
+            <div class="img-box">
+                <div class="img-box-inner">
+                    <img src="/pranto.png" alt="Pranto's Profile">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+        <h2 class="section-title">My <span>Core_Expertise</span></h2>
+        
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <i class="fab fa-android"></i>
+                </div>
+                <h3>Android Dev</h3>
+                <p>Crafting native apps with top-tier performance, sleek modern architecture, and smooth user experiences.</p>
+                <div class="tech-tag">Kotlin / Java</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>Flutter Apps</h3>
+                <p>Building high-end, premium cross-platform applications for iOS and Android using a single reactive codebase.</p>
+                <div class="tech-tag">Dart / Bloc</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <i class="fab fa-php"></i>
+                </div>
+                <h3>PHP Backend</h3>
+                <p>Developing secure, scalable backend services, robust RESTful APIs, and custom server-side logic.</p>
+                <div class="tech-tag">Laravel / OOP</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>MySQL Expert</h3>
+                <p>Designing optimized relational databases, complex query structures, and ensuring strict data security.</p>
+                <div class="tech-tag">Relational DB</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Designed & Developed by <span>PRANTO</span>. System Secured.</p>
+    </footer>
+
+    <script>
+        // 1. Matrix Binary Rain Effect
+        const canvas = document.getElementById('binary-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const binaryChars = ['0', '1'];
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawBinaryRain() {
+            ctx.fillStyle = 'rgba(5, 8, 17, 0.05)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff66'; 
+            ctx.font = fontSize + 'px "Fira Code", monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = binaryChars[Math.floor(Math.random() * binaryChars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawBinaryRain, 30);
+
+        // 2. Typing Effect Configuration
+        const words = ["Android Developer.", "Flutter Architect.", "PHP Specialist.", "MySQL Expert."];
+        let i = 0;
+        let timer;
+
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.querySelector('.typing-text').innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2000);
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = words[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.querySelector('.typing-text').innerHTML = word.join("");
+                } else {
+                    if (words.length > (i + 1)) {
+                        i++;
+                    } else {
+                        i = 0;
+                    }
+                    setTimeout(typingEffect, 500);
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 50);
+            };
+            loopDeleting();
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            typingEffect();
+        });
+    </script>
+</body>
+</html>
